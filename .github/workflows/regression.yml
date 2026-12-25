@@ -1,0 +1,30 @@
+name: Regression test
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run regression tests
+        run: python -m pytest tests/test_user.py -v
+        working-directory: backend
+        env:
+          DB_ADDR: localhost
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          DB_NAME: users
+
