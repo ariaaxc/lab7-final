@@ -24,10 +24,11 @@ jobs:
           pip install -e backend/
 
       - name: Run all tests
-        run: python -m pytest backend/tests/ -v
+        run: python -m pytest tests/ -v
         working-directory: backend
         env:
           DB_ADDR: localhost
           DB_USER: postgres
           DB_PASSWORD: postgres
           DB_NAME: users
+
