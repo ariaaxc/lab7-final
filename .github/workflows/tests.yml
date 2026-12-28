@@ -23,7 +23,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e backend/
 
-            - name: Run all tests
+      - name: Run all tests
         run: python -m pytest tests/ -v
         working-directory: backend
         env:
