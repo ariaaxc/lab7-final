@@ -7,7 +7,7 @@ def test_create_user_with_explicit_gender():
     assert user.age == 25
 
 
-def test_create_user_default_gender_is_male():
+def test_create_user_default_gender_is_female():
     user = CreateUser(name="Мария", age=30)
     assert user.male is False
 
