@@ -5,7 +5,7 @@ WORKDIR /app
 COPY pyproject.toml pdm.lock ./
 
 RUN pip install --no-cache-dir pdm && \
-    pdm install --prod --no-lock --no-self
+    pdm install --prod --no-self
 
 COPY src ./src
 COPY README.md ./
